@@ -37,11 +37,17 @@ python3 -m http.server 8417 --directory toolkit
 
 Then open http://localhost:8417.
 
-## Publish on GitHub Pages
+## Published on GitHub Pages
 
-1. Create a repository (for example `fys-toolkit`) and push the contents of this `toolkit` folder to it.
-2. In the repository, go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site appears at `https://<your-username>.github.io/fys-toolkit/`. Put that link on the course page.
+- Live site: https://hamedyaghoobian.com/fys-toolkit/ (the address follows the custom domain of your GitHub user site).
+- Repository: https://github.com/hamedyaghoobian/fys-toolkit (public; Pages serves branch `main`, folder `/`).
+- To update the site, commit in this `toolkit` folder and push. Pages rebuilds in about a minute.
+
+```bash
+git add -A && git commit -m "Describe the change" && git push
+```
+
+- Students' saved work is tied to the site's address. If the address changes (a new domain, a renamed repository), drafts saved under the old address stop appearing, so change it only between units, after students have exported.
 
 Keep the repository free of student work: no names, photos or quotes from class.
 
