@@ -1,0 +1,13 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org/open-font-license-official-text/
+
+IBMPlexSans-var.woff2, IBMPlexMono-400.woff2, IBMPlexMono-500.woff2
+  Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+  https://github.com/IBM/plex
+
+Newsreader-var.woff2, Newsreader-Italic-var.woff2
+  Copyright 2020 The Newsreader Project Authors.
+  https://github.com/productiontype/Newsreader
+
+Copied from the AI & Data Ethics Toolkit (vendor/fonts) and the CSI 205 slide theme.
+If this skill is ever shared, add the full OFL text here.

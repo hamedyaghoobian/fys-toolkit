@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking · You Had to Be There</title>
+<link rel="stylesheet" href="assets/toolkit.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+  <a class="site-name" href="index.html">You Had to Be There</a>
+  <span class="site-meta">Unit 1 · Talking · Weeks 3–5</span>
+</header>
+
+<nav class="progress" aria-label="Steps in this module">
+  <ol>
+    <li><a href="#do" data-step="do">1 · Do</a></li>
+    <li><a href="#v1" data-step="v1">2 · First write</a></li>
+    <li><a href="#read" data-step="read">3 · Read</a></li>
+    <li><a href="#v2" data-step="v2">4 · Rewrite</a></li>
+    <li><a href="#v3" data-step="v3">5 · From the room</a></li>
+    <li><a href="#note" data-step="note">6 · Revision note</a></li>
+    <li><a href="#export" data-step="export">7 · Export</a></li>
+  </ol>
+</nav>
+
+<main id="content" class="wide">
+  <h1>Talking</h1>
+  <p class="subtitle">When a person and a machine “understand” each other, who is doing the work?</p>
+
+  <div class="callout">
+    <p><strong>How this page works.</strong> Your work saves automatically in this browser only. Nobody else can see it, and nothing is sent anywhere. When a version is due, export it in step 7 and upload the file to the course page. Use the same browser on the same computer all unit, or export as you go.</p>
+    <p class="status" id="saved" aria-live="polite"></p>
+  </div>
+
+  <label class="field" for="name">Your name <span class="hint">Only used in your export file.</span></label>
+  <input type="text" id="name" data-key="name" autocomplete="name" style="max-width:24rem">
+
+  <!-- 1 -->
+  <section class="step" id="do" aria-labelledby="do-h">
+    <div class="step-head"><span class="step-num">1</span><h2 id="do-h">Do: three machines</h2></div>
+    <p class="step-when">In class · Tuesday, week 3</p>
+    <p>Two machines are below. Talk to each one for a while, about anything: your week, a worry, a question. Pay attention to the moments when it seems to understand you. Then guess how each one works.</p>
+
+    <div class="machines">
+      <div class="machine" id="machine-a">
+        <h3>Machine A</h3>
+        <div class="log" role="log" aria-live="polite" aria-label="Conversation with machine A"></div>
+        <form class="chat-form">
+          <label class="skip" for="in-a">Message to machine A</label>
+          <input type="text" id="in-a" autocomplete="off" placeholder="Say something…">
+          <button type="submit">Send</button>
+        </form>
+        <p class="small muted turns"></p>
+      </div>
+      <div class="machine" id="machine-b">
+        <h3>Machine B</h3>
+        <div class="log" role="log" aria-live="polite" aria-label="Conversation with machine B"></div>
+        <form class="chat-form">
+          <label class="skip" for="in-b">Message to machine B</label>
+          <input type="text" id="in-b" autocomplete="off" placeholder="Say something…">
+          <button type="submit">Send</button>
+        </form>
+        <p class="small muted turns"></p>
+      </div>
+    </div>
+
+    <h3>Your guess</h3>
+    <p class="muted small">Send at least five messages to each machine first.</p>
+    <div class="pair" id="guesses">
+      <fieldset class="choices" data-machine="a">
+        <legend><strong>Machine A</strong>…</legend>
+        <label><input type="radio" name="guess-a" data-key="guessA" value="coin"> answers yes or no at random</label>
+        <label><input type="radio" name="guess-a" data-key="guessA" value="script"> follows a script of patterns</label>
+        <label><input type="radio" name="guess-a" data-key="guessA" value="llm"> is a large language model, like the chatbots you use</label>
+      </fieldset>
+      <fieldset class="choices" data-machine="b">
+        <legend><strong>Machine B</strong>…</legend>
+        <label><input type="radio" name="guess-b" data-key="guessB" value="coin"> answers yes or no at random</label>
+        <label><input type="radio" name="guess-b" data-key="guessB" value="script"> follows a script of patterns</label>
+        <label><input type="radio" name="guess-b" data-key="guessB" value="llm"> is a large language model, like the chatbots you use</label>
+      </fieldset>
+    </div>
+    <div class="row"><button type="button" id="reveal-btn" disabled>Reveal the machines</button></div>
+    <div id="reveal" class="card" hidden></div>
+
+    <h3>Machine C: the class chatbot</h3>
+    <p>In class, we also talk to a current chatbot together on the projector. Paste the class transcript your instructor shares.</p>
+    <label class="field" for="c-log">Class chatbot transcript</label>
+    <textarea id="c-log" data-key="transcriptC" class="short"></textarea>
+
+    <label class="field" for="moment">Your seed: the moment <span class="hint">Copy the one exchange, from any machine, that felt most like being understood. Write two sentences about why.</span></label>
+    <textarea id="moment" data-key="seedMoment" class="short"></textarea>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="v1" aria-labelledby="v1-h">
+    <div class="step-head"><span class="step-num">2</span><h2 id="v1-h">First write</h2></div>
+    <p class="step-when">Start in class Thursday, week 3 · Version 1 due Sunday, September 19</p>
+    <div class="card">
+      <span class="label">Prompt</span>
+      <p>Look at your seed moment. <strong>Where did the understanding come from: the machine, or you?</strong> Point to the exact words in the exchange that support your answer. Write in your own words, before you read anything. About 400 words.</p>
+    </div>
+    <label class="field" for="v1-text">Version 1</label>
+    <textarea id="v1-text" data-key="v1"></textarea>
+    <div class="count" data-count="v1"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="read" aria-labelledby="read-h">
+    <div class="step-head"><span class="step-num">3</span><h2 id="read-h">Read</h2></div>
+    <p class="step-when">Before Thursday, week 3</p>
+    <div class="callout small">
+      <p><strong>Prototype note.</strong> This passage was written for the prototype to show how the reader works. It will be replaced by a cleared excerpt from Lucy Suchman, <em>Plans and Situated Actions</em>.</p>
+    </div>
+    <div class="reader-panel">
+      <div>
+        <div class="mode" role="group" aria-label="Reading help">
+          <button type="button" class="secondary" id="mode-plain" aria-pressed="true">The text</button>
+          <button type="button" class="secondary" id="mode-help" aria-pressed="false">The text, with “in other words”</button>
+        </div>
+        <div class="reader" id="reader"></div>
+        <p class="small muted" style="margin-top:1rem">Click a dotted word for a short definition. Click a sentence to mark it as the one you understand least; click again to unmark it.</p>
+      </div>
+      <aside class="reader-side">
+        <div class="card aside-box">
+          <span class="label">Question</span>
+          <p>Find one moment in your transcripts where <em>you</em> supplied the context that made the machine seem sensible.</p>
+        </div>
+        <div class="card aside-box" id="marked-box">
+          <span class="label">Hardest sentence</span>
+          <p id="marked-text" class="muted">None marked yet.</p>
+        </div>
+      </aside>
+    </div>
+    <label class="field" for="read-note">Bring to class <span class="hint">Copy the sentence that best explains your seed, and say in one line why.</span></label>
+    <textarea id="read-note" data-key="readNote" class="short"></textarea>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="v2" aria-labelledby="v2-h">
+    <div class="step-head"><span class="step-num">4</span><h2 id="v2-h">Rewrite</h2></div>
+    <p class="step-when">Workshop Thursday, week 4 · Version 2 due Sunday, September 26</p>
+    <p>Revise your first write using the reading. Don't just add a quotation: let the idea change your claim, if it should.</p>
+    <div class="pair">
+      <div>
+        <label class="field" for="v1-view">Version 1 <span class="hint">Read only</span></label>
+        <textarea id="v1-view" readonly></textarea>
+      </div>
+      <div>
+        <label class="field" for="v2-text">Version 2</label>
+        <textarea id="v2-text" data-key="v2"></textarea>
+        <div class="count" data-count="v2"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="secondary" data-copy="v1>v2">Start version 2 from version 1</button>
+      <button type="button" class="quiet" data-diff="v1>v2" aria-expanded="false">Show my changes</button>
+    </div>
+    <div class="diff-out" data-diff-out="v1>v2" hidden></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="v3" aria-labelledby="v3-h">
+    <div class="step-head"><span class="step-num">5</span><h2 id="v3-h">From the room</h2></div>
+    <p class="step-when">Revision studio Thursday, week 5 · Version 3 due Sunday, October 3</p>
+    <p>Version 3 must use something that happened in class: a classmate's words, the class rubric, or what the room noticed about the class chatbot.</p>
+    <div class="pair">
+      <div>
+        <label class="field" for="room-quote">A classmate's exact words</label>
+        <textarea id="room-quote" data-key="roomQuote" class="short"></textarea>
+      </div>
+      <div>
+        <label class="field" for="room-who">Who said it <span class="hint">Ask them first.</span></label>
+        <input type="text" id="room-who" data-key="roomWho">
+        <label class="field" for="room-what">What happened in the room</label>
+        <textarea id="room-what" data-key="roomWhat" class="short"></textarea>
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <label class="field" for="v2-view">Version 2 <span class="hint">Read only</span></label>
+        <textarea id="v2-view" readonly></textarea>
+      </div>
+      <div>
+        <label class="field" for="v3-text">Version 3</label>
+        <textarea id="v3-text" data-key="v3"></textarea>
+        <div class="count" data-count="v3"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="secondary" data-copy="v2>v3">Start version 3 from version 2</button>
+      <button type="button" class="quiet" data-diff="v2>v3" aria-expanded="false">Show my changes</button>
+    </div>
+    <div class="diff-out" data-diff-out="v2>v3" hidden></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" id="note" aria-labelledby="note-h">
+    <div class="step-head"><span class="step-num">6</span><h2 id="note-h">Revision note</h2></div>
+    <p class="step-when">With each version you hand in</p>
+    <fieldset class="choices">
+      <legend><strong>What caused your biggest changes?</strong> Choose all that apply.</legend>
+      <label><input type="checkbox" data-key="causes" value="reading"> The reading</label>
+      <label><input type="checkbox" data-key="causes" value="classmate"> A classmate</label>
+      <label><input type="checkbox" data-key="causes" value="assistant"> The writing assistant</label>
+      <label><input type="checkbox" data-key="causes" value="instructor"> Instructor feedback</label>
+      <label><input type="checkbox" data-key="causes" value="self"> My own second thoughts</label>
+      <label><input type="checkbox" data-key="causes" value="ai"> An AI tool, outside class</label>
+    </fieldset>
+    <label class="field" for="note-text">What changed, and why <span class="hint">Two to four sentences. If you used an AI tool, say what for.</span></label>
+    <textarea id="note-text" data-key="note" class="short"></textarea>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" id="export" aria-labelledby="export-h">
+    <div class="step-head"><span class="step-num">7</span><h2 id="export-h">Export</h2></div>
+    <p>This makes one file with your transcripts, every version, your marked changes and your revision note. Upload it to the course page each time a version is due.</p>
+    <ul class="small" id="export-check"></ul>
+    <div class="row">
+      <button type="button" id="export-btn">Download my work</button>
+      <button type="button" class="quiet" id="reset-btn">Start this module over</button>
+    </div>
+  </section>
+</main>
+
+<footer>Made for a Muhlenberg College First-Year Seminar · No accounts, no tracking: your writing stays in this browser until you export it.</footer>
+
+<script src="assets/store.js"></script>
+<script src="assets/module.js"></script>
+<script src="assets/machines.js"></script>
+<script src="assets/talking.js"></script>
+</body>
+</html>

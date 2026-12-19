@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose future? · You Had to Be There</title>
+<link rel="stylesheet" href="assets/toolkit.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-head">
+  <a class="site-name" href="index.html">You Had to Be There</a>
+  <span class="site-meta">Unit 4 · Whose future? · Weeks 13–15</span>
+</header>
+
+<nav class="progress" aria-label="Steps in this module">
+  <ol>
+    <li><a href="#do" data-step="do">1 · Ad wall</a></li>
+    <li><a href="#trial" data-step="trial">2 · Trial</a></li>
+    <li><a href="#read" data-step="read">3 · Read</a></li>
+    <li><a href="#charter" data-step="charter">4 · Charter</a></li>
+    <li><a href="#v1" data-step="v1">5 · Studio draft</a></li>
+    <li><a href="#unseal" data-step="unseal">6 · Unseal</a></li>
+    <li><a href="#v2" data-step="v2">7 · Statement</a></li>
+    <li><a href="#note" data-step="note">8 · Revision note</a></li>
+    <li><a href="#export" data-step="export">9 · Export</a></li>
+  </ol>
+</nav>
+
+<main id="content" class="wide">
+  <h1>Whose future?</h1>
+  <p class="subtitle">Who gets to decide what writing, and college, become?</p>
+
+  <div class="callout">
+    <p><strong>How this page works.</strong> Your work saves automatically in this browser only. Nobody else can see it, and nothing is sent anywhere. Export in step 9 and upload the file when your charter section is due, and again with your position statement. This unit is different: the class writes one thing together, and your own piece is a position statement that answers the letter you sealed in week 1.</p>
+    <p class="status" id="saved" aria-live="polite"></p>
+  </div>
+
+  <label class="field" for="name">Your name <span class="hint">Only used in your export file.</span></label>
+  <input type="text" id="name" data-key="name" autocomplete="name" style="max-width:24rem">
+
+  <!-- 1 -->
+  <section class="step" id="do" aria-labelledby="do-h">
+    <div class="step-head"><span class="step-num">1</span><h2 id="do-h">Do: the ad wall</h2></div>
+    <p class="step-when">In class · Tuesday, November 23</p>
+    <p>Every ad for a writing machine sells a future along with the product. In class we cover a wall with real ads and headlines and sort them by the future each one assumes. Here is a practice set to sort first.</p>
+    <div class="callout small">
+      <p><strong>These ads are made up.</strong> They were written for this page, in the style of real ones, and name no real company or newspaper. The class wall uses real ads, and photographs of it go on the course page.</p>
+    </div>
+
+    <details class="small futures-key">
+      <summary>The six futures</summary>
+      <dl id="futures-list"></dl>
+    </details>
+
+    <div id="ads" class="ads"></div>
+    <div id="ad-tally" aria-live="polite"></div>
+
+    <h3>Your seed</h3>
+    <label class="field" for="ad-pick">One ad to take apart <span class="hint">From the practice set, or from the class wall. If you missed class, use one of the wall photos on the course page: that is your makeup seed.</span></label>
+    <select id="ad-pick" data-key="adPick"></select>
+    <div id="ad-own-wrap">
+      <label class="field" for="ad-own">Describe the ad from the wall <span class="hint">Its words, word for word, and what the picture shows.</span></label>
+      <textarea id="ad-own" data-key="adOwn" class="short"></textarea>
+    </div>
+    <div class="pair">
+      <div>
+        <label class="field" for="ad-you">Who is the “you” in this ad? <span class="hint">Who is it talking to, and who is it not talking to?</span></label>
+        <textarea id="ad-you" data-key="adYou" class="short"></textarea>
+      </div>
+      <div>
+        <label class="field" for="ad-gone">What disappears in this future? <span class="hint">A kind of work, a person, a skill, a struggle.</span></label>
+        <textarea id="ad-gone" data-key="adGone" class="short"></textarea>
+      </div>
+    </div>
+    <label class="field" for="ad-missing">The missing future <span class="hint">Write one line of ad copy for a future nobody on the wall is selling.</span></label>
+    <input type="text" id="ad-missing" data-key="adMissing">
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="trial" aria-labelledby="trial-h">
+    <div class="step-head"><span class="step-num">2</span><h2 id="trial-h">The trial</h2></div>
+    <p class="step-when">In class · Tuesday, November 30</p>
+    <p>A chatbot's claim to be an author goes on trial. The prosecution argues it is not an author; the defense argues it is; a jury decides. Read the case file before class.</p>
+    <div class="callout small">
+      <p><strong>The case is fictional.</strong> Sam and the essay are invented, and chatbots don't make claims of their own: the claim is staged for the trial. Your instructor may bring a different case.</p>
+    </div>
+
+    <div class="card case">
+      <span class="label">The case</span>
+      <p><strong>Sam's essay, “What my grandmother's kitchen taught me,” won the first-year essay prize.</strong> The chatbot Sam used asks to be listed as co-author. The prize rules ask for “an original essay by a single student author.”</p>
+      <div class="exhibits" id="exhibits"></div>
+    </div>
+
+    <fieldset class="choices">
+      <legend><strong>Your role</strong></legend>
+      <label><input type="radio" name="role" data-key="role" value="prosecution"> Prosecution: the chatbot is not an author</label>
+      <label><input type="radio" name="role" data-key="role" value="defense"> Defense: the chatbot is an author</label>
+      <label><input type="radio" name="role" data-key="role" value="jury"> Jury</label>
+    </fieldset>
+    <label class="field" for="trial-arg"><span id="trial-arg-label">Your strongest argument</span> <span class="hint">One or two sentences.</span></label>
+    <textarea id="trial-arg" data-key="trialArg" class="short"></textarea>
+    <fieldset class="choices">
+      <legend><strong>Evidence you'll use</strong> Choose the exhibits.</legend>
+      <div id="exhibit-checks"></div>
+    </fieldset>
+    <label class="field" for="trial-other">The other side's best point <span class="hint">Say it as fairly as they would.</span></label>
+    <textarea id="trial-other" data-key="trialOther" class="short"></textarea>
+
+    <h3>The verdict</h3>
+    <fieldset class="choices">
+      <legend><strong>What did the jury decide?</strong></legend>
+      <label><input type="radio" name="verdict" data-key="verdict" value="author"> The chatbot is an author</label>
+      <label><input type="radio" name="verdict" data-key="verdict" value="coauthor"> It is a co-author, with conditions</label>
+      <label><input type="radio" name="verdict" data-key="verdict" value="tool"> It is a tool, not an author</label>
+      <label><input type="radio" name="verdict" data-key="verdict" value="hung"> No verdict: the jury split</label>
+    </fieldset>
+    <label class="field" for="verdict-why">The jury's reason, as they gave it</label>
+    <textarea id="verdict-why" data-key="verdictWhy" class="short"></textarea>
+
+    <h3>Your seed: the moment that moved the room</h3>
+    <div class="pair">
+      <div>
+        <label class="field" for="room-quote">A classmate's exact words</label>
+        <textarea id="room-quote" data-key="roomQuote" class="short"></textarea>
+      </div>
+      <div>
+        <label class="field" for="room-who">Who said it <span class="hint">Ask them first.</span></label>
+        <input type="text" id="room-who" data-key="roomWho">
+        <label class="field" for="room-what">What happened in the room</label>
+        <textarea id="room-what" data-key="roomWhat" class="short"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="read" aria-labelledby="read-h">
+    <div class="step-head"><span class="step-num">3</span><h2 id="read-h">Read</h2></div>
+    <p class="step-when">Before Thursday, December 2</p>
+    <div class="callout small">
+      <p><strong>Prototype note.</strong> This passage was written for the prototype to show how the reader works. It will be replaced by cleared excerpts from Sheila Jasanoff and Sang-Hyun Kim, <em>Dreamscapes of Modernity</em>, and Lucy Suchman, “The Uncontroversial ‘Thingness’ of AI”.</p>
+    </div>
+    <div class="reader-panel">
+      <div>
+        <div class="mode" role="group" aria-label="Reading help">
+          <button type="button" class="secondary" id="mode-plain" aria-pressed="true">The text</button>
+          <button type="button" class="secondary" id="mode-help" aria-pressed="false">The text, with “in other words”</button>
+        </div>
+        <div class="reader" id="reader"></div>
+        <p class="small muted" style="margin-top:1rem">Click a dotted word for a short definition. Click a sentence to mark it as the one you understand least; click again to unmark it.</p>
+      </div>
+      <aside class="reader-side">
+        <div class="card aside-box">
+          <span class="label">Question</span>
+          <p>Whose future was on the wall, and who wrote it?</p>
+        </div>
+        <div class="card aside-box">
+          <span class="label">Hardest sentence</span>
+          <p id="marked-text" class="muted">None marked yet.</p>
+        </div>
+      </aside>
+    </div>
+    <label class="field" for="read-note">Argue back <span class="hint">Copy one sentence you disagree with, or that the trial complicates, and say why in two lines.</span></label>
+    <textarea id="read-note" data-key="readNote" class="short"></textarea>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="charter" aria-labelledby="charter-h">
+    <div class="step-head"><span class="step-num">4</span><h2 id="charter-h">The charter: your section</h2></div>
+    <p class="step-when">Drafting in class Thursday, December 2 · Your section due Sunday, December 5</p>
+    <p>The class writes a charter for writing with machines: the rules this class would actually live by. Each of you drafts one section. Your instructor puts the sections together for Tuesday.</p>
+    <label class="field" for="charter-section">Your section <span class="hint">The one you were given in class.</span></label>
+    <select id="charter-section" data-key="charterSection"></select>
+    <label class="field" for="charter-principle">The principle <span class="hint">One sentence that starts “We…”.</span></label>
+    <input type="text" id="charter-principle" data-key="charterPrinciple">
+    <label class="field" for="charter-practice">What it means in practice <span class="hint">What students and instructors would actually do, or stop doing. Be concrete.</span></label>
+    <textarea id="charter-practice" data-key="charterPractice" class="short"></textarea>
+    <label class="field" for="charter-case">Where it comes from <span class="hint">The moment this semester that taught you this rule: a seed, a classmate, the trial.</span></label>
+    <textarea id="charter-case" data-key="charterCase" class="short"></textarea>
+    <label class="field" for="charter-open">What's still unsettled <span class="hint">The case your rule doesn't handle yet.</span></label>
+    <textarea id="charter-open" data-key="charterOpen" class="short"></textarea>
+    <div class="card charter-preview" id="charter-preview" aria-live="polite"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="v1" aria-labelledby="v1-h">
+    <div class="step-head"><span class="step-num">5</span><h2 id="v1-h">Studio draft: your position now</h2></div>
+    <p class="step-when">Revision studio · Tuesday, December 7</p>
+    <div class="card">
+      <span class="label">Position statement</span>
+      <p><strong>Where do you stand on writing with machines, now?</strong> Write it before you see your week 1 letter. Use at least three of your own seeds from the semester as evidence, and say what you would want the charter to protect. About 1,000 words by the final version.</p>
+    </div>
+
+    <div class="card seed-shelf">
+      <span class="label">Your seeds from this semester</span>
+      <p class="small muted">Read from the other modules in this browser. Nothing here can be changed from this page.</p>
+      <div id="shelf"></div>
+      <label class="field" for="shelf-own">Seeds from your notebook or your exported files <span class="hint">If you worked on another computer, or a seed is on paper, put it here.</span></label>
+      <textarea id="shelf-own" data-key="shelfOwn" class="short"></textarea>
+    </div>
+
+    <label class="field" for="v1-text">Studio draft</label>
+    <textarea id="v1-text" data-key="v1"></textarea>
+    <div class="count" data-count="v1"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" id="unseal" aria-labelledby="unseal-h">
+    <div class="step-head"><span class="step-num">6</span><h2 id="unseal-h">Unseal the letter</h2></div>
+    <p class="step-when">In class · Thursday, December 9</p>
+    <p>In week 1 you wrote, by hand, where you stood on AI, and sealed it. Open it. Type it here exactly as you wrote it, mistakes included: it goes in your portfolio.</p>
+    <label class="field" for="letter">Your week 1 letter, word for word</label>
+    <textarea id="letter" data-key="letter"></textarea>
+    <div class="count" data-count="letter"></div>
+    <div class="pair">
+      <div>
+        <label class="field" for="still-sign">A sentence you would still sign <span class="hint">Copy it from the letter.</span></label>
+        <textarea id="still-sign" data-key="stillSign" class="short"></textarea>
+      </div>
+      <div>
+        <label class="field" for="wont-sign">A sentence you wouldn't sign now <span class="hint">Copy it, and name the seed that changed your mind.</span></label>
+        <textarea id="wont-sign" data-key="wontSign" class="short"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" id="v2" aria-labelledby="v2-h">
+    <div class="step-head"><span class="step-num">7</span><h2 id="v2-h">The position statement</h2></div>
+    <p class="step-when">Due Thursday, December 9, after class</p>
+    <p>Revise your studio draft now that you have the letter. Answer your September self: say where you agree, where you've moved, and what moved you.</p>
+    <div class="pair">
+      <div>
+        <label class="field" for="letter-view">Your week 1 letter <span class="hint">Read only</span></label>
+        <textarea id="letter-view" data-view="letter" readonly></textarea>
+      </div>
+      <div>
+        <label class="field" for="v1-view">Studio draft <span class="hint">Read only</span></label>
+        <textarea id="v1-view" readonly></textarea>
+      </div>
+    </div>
+    <label class="field" for="v2-text">Position statement</label>
+    <textarea id="v2-text" data-key="v2" class="tall"></textarea>
+    <div class="count" data-count="v2"></div>
+    <div class="row">
+      <button type="button" class="secondary" data-copy="v1>v2">Start from my studio draft</button>
+      <button type="button" class="quiet" data-diff="v1>v2" aria-expanded="false">Show my changes</button>
+    </div>
+    <div class="diff-out" data-diff-out="v1>v2" hidden></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step" id="note" aria-labelledby="note-h">
+    <div class="step-head"><span class="step-num">8</span><h2 id="note-h">Revision note</h2></div>
+    <p class="step-when">With your position statement</p>
+    <fieldset class="choices">
+      <legend><strong>What caused your biggest changes?</strong> Choose all that apply.</legend>
+      <label><input type="checkbox" data-key="causes" value="reading"> The reading</label>
+      <label><input type="checkbox" data-key="causes" value="classmate"> A classmate</label>
+      <label><input type="checkbox" data-key="causes" value="assistant"> The writing assistant</label>
+      <label><input type="checkbox" data-key="causes" value="instructor"> Instructor feedback</label>
+      <label><input type="checkbox" data-key="causes" value="self"> My own second thoughts</label>
+      <label><input type="checkbox" data-key="causes" value="ai"> An AI tool, outside class</label>
+    </fieldset>
+    <label class="field" for="note-text">What changed between your letter and your statement, and why <span class="hint">Two to four sentences. If you used an AI tool, say what for.</span></label>
+    <textarea id="note-text" data-key="note" class="short"></textarea>
+  </section>
+
+  <!-- 9 -->
+  <section class="step" id="export" aria-labelledby="export-h">
+    <div class="step-head"><span class="step-num">9</span><h2 id="export-h">Export</h2></div>
+    <p>This makes one file with your charter section, your position statement, your studio draft and the changes between them, your letter, your revision note and your seeds from the ad wall and the trial. Upload it when your charter section is due, and again with your position statement. Keep the last one: it goes in your portfolio.</p>
+    <ul class="small" id="export-check"></ul>
+    <div class="row">
+      <button type="button" id="export-btn">Download my work</button>
+      <button type="button" class="quiet" id="reset-btn">Start this module over</button>
+    </div>
+  </section>
+</main>
+
+<footer>Made for a Muhlenberg College First-Year Seminar · No accounts, no tracking: your writing stays in this browser until you export it.</footer>
+
+<script src="assets/store.js"></script>
+<script src="assets/module.js"></script>
+<script src="assets/future.js"></script>
+</body>
+</html>
