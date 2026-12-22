@@ -154,12 +154,14 @@
     return b;
   }
 
+  var justPlaced = null; // the card that just moved, so only it animates
   function place(i, bin) {
     var s = Object.assign({}, sorted());
+    justPlaced = i;
     if (bin === "pool") { delete s[i]; store.set("sort", s); selected = null; say("Returned to the pile."); renderSort(); return; }
     if (bin === "other" && s[i] !== "other" && inBin("other").length >= OTHER_MAX) {
       say("The Other box is full. This form allows only " + OTHER_MAX + " answers of Other.");
-      flash("other"); return;
+      justPlaced = null; flash("other"); return;
     }
     s[i] = bin; store.set("sort", s); selected = null;
     say("Placed in " + BIN_NAME[bin] + ": " + CARDS[i] + ".");
@@ -169,7 +171,8 @@
   function flash(bin) {
     var el = document.querySelector('.bin[data-bin="' + bin + '"]');
     if (!el) return;
-    el.classList.add("full"); setTimeout(function () { el.classList.remove("full"); }, 900);
+    el.classList.remove("refuse"); void el.offsetWidth; // restart the refusal if clicked again
+    el.classList.add("full", "refuse"); setTimeout(function () { el.classList.remove("full", "refuse"); }, 900);
   }
 
   function dropTarget(el, bin) {
@@ -187,7 +190,7 @@
     var pool = document.getElementById("pool");
     pool.innerHTML = "";
     var left = CARDS.map(function (_, i) { return i; }).filter(function (i) { return !(i in s); });
-    left.forEach(function (i) { pool.appendChild(cardButton(i)); });
+    left.forEach(function (i) { var c = cardButton(i); if (i === justPlaced) c.classList.add("landed"); pool.appendChild(c); });
     if (!left.length) { var p = document.createElement("p"); p.className = "muted small"; p.textContent = "Every card is sorted."; pool.appendChild(p); }
     document.getElementById("pool-count").textContent = left.length + " of " + CARDS.length + " left";
 
@@ -198,7 +201,7 @@
       var ids = inBin(b.id);
       ids.forEach(function (i) {
         var wrap = document.createElement("div");
-        wrap.className = "placed";
+        wrap.className = "placed" + (i === justPlaced ? " landed" : "");
         wrap.appendChild(cardButton(i));
         if (b.id === "other") {
           var lab = document.createElement("label");
@@ -218,6 +221,7 @@
     document.getElementById("machine-btn").disabled = left.length > 0;
     renderMachine();
     renderRefusedSelect();
+    justPlaced = null;
   }
 
   function renderMachine() {

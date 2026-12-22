@@ -11,7 +11,7 @@ A static website for the First-Year Seminar. Students open it in a browser; they
 | `sorting.html` | Unit 2 module, complete: the card sort with a machine sort to compare, first write, layered reader, the form, rewrite, from the room, revision note, export |
 | `hidden.html` | Unit 3 module, complete: a ten-minute labeling shift with a quality check, first write, layered reader, the repair log, the interview, rewrite, from the room, revision note, export |
 | `future.html` | Unit 4 module, complete: the ad wall, the trial, layered reader, a charter section, a studio draft of the position statement, the unsealed week 1 letter, the final statement, revision note, export |
-| `assets/toolkit.css` | Styles (bluebook palette, Newsreader and IBM Plex) |
+| `assets/toolkit.css` | Styles (bluebook palette; Literata and Atkinson Hyperlegible, fonts and OFL licences in `assets/fonts`) |
 | `assets/store.js` | Saving in the browser, word-level change marking, export file |
 | `assets/module.js` | What every module shares: the layered reader, versions, change marking, revision note, progress marks, export |
 | `assets/machines.js` | The two in-browser machines for Talking: random yes/no, and a pattern-matching script in the spirit of ELIZA |

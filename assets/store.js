@@ -94,8 +94,8 @@
   }
 
   var EXPORT_CSS =
-    "body{font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;background:#eff3f8;color:#1b2030;max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6}" +
-    "h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600}h2{border-top:1px solid #c9d2e0;padding-top:1.25rem;margin-top:2rem}" +
+    "body{font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Helvetica,Arial,sans-serif;background:#eff3f8;color:#1b2030;max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6}" +
+    "h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600}h2{border-top:1px solid #c9d2e0;padding-top:1.25rem;margin-top:2rem}" +
     ".box{background:#f8fafd;border-radius:10px;padding:1rem 1.25rem;white-space:pre-wrap}" +
     "ins{background:#dfe8fb;text-decoration:none;border-bottom:2px solid #2749b8}del{background:#ece6e9;color:#525a6c}" +
     ".meta{color:#525a6c;font-size:.9rem}.msg{margin:.2rem 0}.you{font-weight:600}.tag{background:#e2e9f4;border-radius:999px;padding:.1rem .6rem;font-size:.85rem;margin-right:.3rem}" +

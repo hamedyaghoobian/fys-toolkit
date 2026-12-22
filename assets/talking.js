@@ -70,20 +70,29 @@
   if (!order) { order = Math.random() < 0.5 ? ["coin", "script"] : ["script", "coin"]; store.set("order", order); }
   var machines = { a: M[order[0]], b: M[order[1]] };
 
-  function renderLog(which) {
+  var shown = {}; // messages already on screen, so only new ones animate
+  function renderLog(which, typing) {
     var box = document.querySelector("#machine-" + which + " .log");
     var log = store.get("log" + which.toUpperCase(), []);
+    var before = which in shown ? shown[which] : log.length;
+    shown[which] = log.length;
     box.innerHTML = "";
+    box.setAttribute("aria-busy", typing ? "true" : "false");
     if (!log.length) {
       var e = document.createElement("div"); e.className = "msg empty"; e.textContent = "No messages yet.";
       box.appendChild(e);
     }
-    log.forEach(function (m) {
+    log.forEach(function (m, n) {
       var d = document.createElement("div");
-      d.className = "msg " + (m.who === "you" ? "you" : "them");
+      d.className = "msg " + (m.who === "you" ? "you" : "them") + (n >= before ? " arrived" : "");
       d.textContent = m.text;
       box.appendChild(d);
     });
+    if (typing) {
+      var t = document.createElement("div");
+      t.className = "msg typing"; t.textContent = "Replying…";
+      box.appendChild(t);
+    }
     box.scrollTop = box.scrollHeight;
     var turns = turnsOf(which);
     document.querySelector("#machine-" + which + " .turns").textContent =
@@ -100,7 +109,7 @@
       var key = "log" + which.toUpperCase();
       var log = store.get(key, []).slice();
       log.push({ who: "you", text: text });
-      store.set(key, log); renderLog(which); input.value = "";
+      store.set(key, log); renderLog(which, true); input.value = "";
       setTimeout(function () {
         var l = store.get(key, []).slice();
         l.push({ who: "them", text: machines[which].reply(text) });
@@ -128,7 +137,23 @@
     box.innerHTML = html; box.hidden = false;
   }
   document.getElementById("reveal-btn").addEventListener("click", function () {
+    var box = document.getElementById("reveal"), wasHidden = box.hidden;
+    var after = box.nextElementSibling, topBefore = after ? after.getBoundingClientRect().top : 0;
     store.set("revealed", true); showReveal();
+    if (!wasHidden) return; // the answer is already showing: don't replay it
+    box.classList.add("unveil");
+    // open the space as the card is uncovered, so the content below glides instead of jumping
+    if (box.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var h = box.offsetHeight, from = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginTop: "0px", marginBottom: "0px" };
+      // margins collapse differently around an empty card: offset the first frame so nothing below jumps
+      Object.assign(box.style, from);
+      var delta = after ? after.getBoundingClientRect().top - topBefore : 0;
+      box.style.height = box.style.paddingTop = box.style.paddingBottom = box.style.marginTop = box.style.marginBottom = "";
+      from.marginTop = (-delta) + "px";
+      box.style.overflow = "hidden";
+      box.animate([from, { height: h + "px" }],
+        { duration: 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }).onfinish = function () { box.style.overflow = ""; };
+    }
   });
   store.onChange(function (k) { if (k === "guessA" || k === "guessB") updateGuessState(); });
 

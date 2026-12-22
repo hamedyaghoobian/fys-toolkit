@@ -137,11 +137,15 @@
       return fn ? !!fn(store) : false;
     }
 
-    var hooks = [];
+    var hooks = [], firstRefresh = true;
     function refresh() {
       document.querySelectorAll(".progress a[data-step]").forEach(function (a) {
-        a.classList.toggle("done", done(a.getAttribute("data-step")));
+        var now = done(a.getAttribute("data-step")), was = a.classList.contains("done");
+        a.classList.toggle("done", now);
+        // mark a step the moment it is finished, never on page load
+        if (now && !was && !firstRefresh) { a.classList.remove("just-done"); void a.offsetWidth; a.classList.add("just-done"); }
       });
+      firstRefresh = false;
       var s = store.get("_saved");
       $("saved").textContent = s ? "Last saved in this browser: " + T.timeLabel(s) : "Nothing saved yet.";
       syncViews();
